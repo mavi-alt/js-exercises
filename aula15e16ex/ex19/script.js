@@ -1,48 +1,61 @@
 let nlist = [];
-let num = document.querySelector('#txtnum')
- let res2 = document.querySelector('#resp')
+let num = document.querySelector('input#txtnum')
+let res1 = document.querySelector('#cxv')
+let res2 = document.querySelector('#resp')
+
+
+function isNumero(n){
+  if(Number(n) >= 1 && Number(n) <= 100){
+    return true
+  } else {
+    return false
+  }
+}
+
+function inLista(n, l) {
+  if(l.indexOf(Number(n)) != -1){
+    return true
+  } else {
+    return false
+  }
+}
 
 function adicionar(){
-  let n = Number(num.value);
-  let res1 = document.querySelector('#cxv')
-  if(n !== 0){
-      if(nlist.indexOf(n) === -1) {
-        nlist.push(n)
-        if(res1.classList != 'ativo'){
-          res1.classList += 'ativo'
-        }
-        for(let i=n;i<n+1;i++){
-          res1.innerHTML += `<option value="v${i}">Valor ${n} adicionado</option>`
-        }
-      } else {
-        alert('Número já inserido, tente outro')
-      }
+  if(isNumero(num.value) && !inLista(num.value, nlist)){
+    nlist.push(Number(num.value))
+    let item = document.createElement('option')
+    item.text = `Valor ${num.value} adicionado`
+    res1.appendChild(item)
+    res2.innerHTML = ''
   } else {
-    alert('Insira um valor válido')
+    alert('Insira um valor válido ou que não esteja na lista!')
   }
-  console.log(nlist)
+  num.value = ''
+  num.focus()
 }
 
 function mostrar(){
-  let maior = nlist[0]
-  let menor = nlist[0]
-  let soma = 0;
+  if(nlist.length == 0) {
+    alert('Adicione valores antes de finalizar!')
+  } else {
+    let maior = nlist[0]
+    let menor = nlist[0]
+    let soma = 0;
 
-  for(let i=0;i<nlist.length;i++){
-    if(nlist[i] > maior){
-      maior = nlist[i]
-    } else if(nlist[i] < menor){
-      menor = nlist[i]
+    for(let i in nlist){
+      if(nlist[i] > maior){
+        maior = nlist[i]
+      }
+      if(nlist[i] < menor){
+        menor = nlist[i]
+      }
+      soma += nlist[i]
     }
-    soma += nlist[i]
-  }
-  res2.innerHTML += `<p>Ao todo temos ${nlist.length} números cadastrados</p>`
-  res2.innerHTML += `<p>O maior valor informado foi de ${maior}</p>`
-  res2.innerHTML += `<p>O menor valor informado foi de ${menor}</p>`
-  res2.innerHTML += `<p>Somando todos os valores, temos ${soma}</p>`
-  res2.innerHTML += `<p>A média dos valores digitados é ${soma/nlist.length}</p>`
+    res2.innerHTML = ''
+    res2.innerHTML += `<p>Ao todo temos ${nlist.length} números cadastrados</p>`
+    res2.innerHTML += `<p>O maior valor informado foi de ${maior}</p>`
+    res2.innerHTML += `<p>O menor valor informado foi de ${menor}</p>`
+    res2.innerHTML += `<p>Somando todos os valores, temos ${soma}</p>`
+    res2.innerHTML += `<p>A média dos valores digitados é ${soma/nlist.length}</p>`
+    }
 }
-
-num.addEventListener("click", () => {
-  res2.innerHTML = ""
-})
